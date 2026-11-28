@@ -1,26 +1,89 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Выбор даты и времени</title>
     <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!--
-      ЗАДАНИЕ
-      ========
-      Сверстать страницу выбора даты и времени по своему макету.
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="logo">Мой Сервис</div>
+        <nav class="nav">
+            <a href="#" class="nav-link">Услуги</a>
+            <a href="#" class="nav-link">Контакты</a>
+        </nav>
+        <button class="login-btn">Войти</button>
+    </header>
 
-      Пока это только вёрстка. Никакого JavaScript — ни кликов,
-      ни переходов, ни выбора дня. Всё статично.
+    <!-- Основной контент -->
+    <main class="main-content">
+        <!-- Индикатор шагов -->
+        <section class="steps">
+            <div class="step completed">1. Выбор услуги</div>
+            <div class="step active">2. Дата и время</div>
+            <div class="step">3. Подтверждение</div>
+        </section>
 
-      Стили пишите в styles.css. Разметку — здесь.
-    -->
+        <div class="booking-container">
+            <!-- Левая колонка: Календарь -->
+            <section class="calendar-section">
+                <div class="calendar-header">
+                    <button class="month-btn">&larr;</button>
+                    <h2 class="month-title">Октябрь 2026</h2>
+                    <button class="month-btn">&rarr;</button>
+                </div>
+                
+                <div class="calendar-grid">
+                    <!-- Дни недели -->
+                    <div class="weekday">Пн</div>
+                    <div class="weekday">Вт</div>
+                    <div class="weekday">Ср</div>
+                    <div class="weekday">Чт</div>
+                    <div class="weekday">Пт</div>
+                    <div class="weekday">Сб</div>
+                    <div class="weekday">Вс</div>
+                    
+                    <!-- Числа (для примера несколько) -->
+                    <div class="day-cell empty"></div>
+                    <div class="day-cell empty"></div>
+                    <div class="day-cell">1</div>
+                    <div class="day-cell">2</div>
+                    <div class="day-cell">3</div>
+                    <div class="day-cell">4</div>
+                    <div class="day-cell">5</div>
+                    <div class="day-cell">6</div>
+                    <div class="day-cell selected">7</div>
+                    <div class="day-cell">8</div>
+                    <div class="day-cell">9</div>
+                    <div class="day-cell">10</div>
+                    <div class="day-cell">11</div>
+                    <div class="day-cell">12</div>
+                </div>
+            </section>
 
-    <div class="page">
-      <!-- Начните отсюда. Разметьте шапку, основную область
-           с календарём и слотами, подвал. -->
-    </div>
-  </body>
+            <!-- Правая колонка: Слоты времени -->
+            <section class="slots-section">
+                <h2 class="slots-title">Доступное время</h2>
+                <div class="slots-list">
+                    <button class="slot-btn">10:00</button>
+                    <button class="slot-btn">11:30</button>
+                    <button class="slot-btn busy" disabled>13:00</button>
+                    <button class="slot-btn">14:30</button>
+                    <button class="slot-btn busy" disabled>16:00</button>
+                    <button class="slot-btn">17:30</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Нижняя панель (Подвал) -->
+    <footer class="footer">
+        <div class="selection-info">
+            Выбрано: <strong>7 октября, 10:00</strong>
+        </div>
+        <button class="next-btn">Далее</button>
+    </footer>
+</body>
 </html>
