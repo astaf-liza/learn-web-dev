@@ -1,13 +1,232 @@
-/* Стили страницы.
-   Скопируйте с предудущей практики. */
+/* =================================
+   1. ОБЩИЕ НАСТРОЙКИ
+================================= */
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 body {
-  min-height: 100vh;
-  font-family: sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eef3ff, #f8faff);
+    color: #26334d;
+    display: flex;
+    flex-direction: column;
 }
+
+/* =================================
+   2. ШАПКА САЙТА
+================================= */
+
+.header {
+    width: 100%;
+    min-height: 80px;
+    padding: 15px 7%;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(30, 50, 90, 0.07);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #4263eb;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #596579;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #4263eb;
+}
+
+.login-btn {
+    padding: 11px 25px;
+    background: #4263eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #304fc9;
+    transform: translateY(-2px);
+}
+
+/* =================================
+   3. ОСНОВНАЯ ЧАСТЬ
+================================= */
+
+.main-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 25px;
+    flex: 1;
+}
+
+/* =================================
+   4. ИНДИКАТОР ШАГОВ
+================================= */
+
+.steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 55px;
+    margin-bottom: 35px;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(30, 50, 90, 0.05);
+}
+
+.step {
+    color: #a0a9ba;
+    font-size: 15px;
+    font-weight: 600;
+    padding-bottom: 8px;
+}
+
+.step.completed {
+    color: #2eae83;
+}
+
+.step.active {
+    color: #4263eb;
+    border-bottom: 3px solid #4263eb;
+}
+
+/* =================================
+   5. БЛОК КАЛЕНДАРЯ
+================================= */
+
+.booking-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 30px;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(30, 50, 90, 0.08);
+}
+
+/* Левая колонка */
+
+.calendar-section {
+    flex: 1.4;
+    min-width: 0;
+}
+
+/* Правая колонка */
+
+.slots-section {
+    flex: 1;
+    min-width: 0;
+    padding-left: 30px;
+    border-left: 1px solid #edf0f6;
+}
+
+/* =================================
+   6. ЗАГОЛОВОК КАЛЕНДАРЯ
+================================= */
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.month-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #26334d;
+    text-transform: capitalize;
+}
+
+.month-btn {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    background: #edf1ff;
+    color: #4263eb;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.month-btn:hover {
+    background: #4263eb;
+    color: white;
+}
+
+/* =================================
+   7. СЕТКА КАЛЕНДАРЯ
+================================= */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    text-align: center;
+}
+
+.weekday {
+    padding: 12px 0;
+    color: #8b95a8;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.day-cell {
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #46536b;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.day-cell:hover:not(.disabled) {
+    background: #e9eeff;
+    color: #4263eb;
+}
+
+.day-cell.selected {
+    background: #4263eb;
+    color: white;
+    box-shadow: 0 4px 12px rgba(66, 99, 235, 0.3);
+}
+
+.day-cell.disabled {
+    color: #d3d8e2;
+    cursor: not-allowed;
+    pointer-events: none;

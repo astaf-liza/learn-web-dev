@@ -1,14 +1,99 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <!-- Перенесите вашу верстку. Удалите статичные данные. Подключите скрипт -->
-    </div>
-  </body>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Шапка -->
+    <header class="header">
+        <div class="logo">Мой Сервис</div>
+
+        <nav class="nav">
+            <a href="#" class="nav-link">Услуги</a>
+            <a href="#" class="nav-link">Контакты</a>
+        </nav>
+
+        <button class="login-btn">Войти</button>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+
+        <!-- Индикатор шагов -->
+        <section class="steps">
+            <div class="step completed">1. Выбор услуги</div>
+            <div class="step active">2. Дата и время</div>
+            <div class="step">3. Подтверждение</div>
+        </section>
+
+        <!-- Контейнер календаря и времени -->
+        <div class="booking-container">
+
+            <!-- Календарь -->
+            <section class="calendar-section">
+
+                <div class="calendar-header">
+
+                    <button class="month-btn" id="prev-month">
+                        &larr;
+                    </button>
+
+                    <h2 class="month-title"></h2>
+
+                    <button class="month-btn" id="next-month">
+                        &rarr;
+                    </button>
+
+                </div>
+
+                <div class="calendar-grid">
+
+                    <!-- Календарь создается через JavaScript -->
+
+                </div>
+
+            </section>
+
+            <!-- Выбор времени -->
+            <section class="slots-section">
+
+                <h2 class="slots-title">
+                    Доступное время
+                </h2>
+
+                <div class="slots-list">
+
+                    <!-- Время создается через JavaScript -->
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Нижняя панель -->
+    <footer class="footer">
+
+        <div class="selection-info">
+            Выберите дату и время
+        </div>
+
+        <button class="next-btn">
+            Далее
+        </button>
+
+    </footer>
+
+    <!-- Подключение JavaScript -->
+    <script src="script.js"></script>
+
+</body>
 </html>
