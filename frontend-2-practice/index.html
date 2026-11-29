@@ -3,97 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Выбор даты и времени</title>
-
+    <title>Barber Shop - Выбор даты и времени</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-    <!-- Шапка -->
     <header class="header">
-        <div class="logo">Мой Сервис</div>
-
+        <div class="logo">
+            <strong class="logo-title">BARBER SHOP</strong>
+            <span class="logo-subtitle">МУЖСКОЙ СТИЛЬ И УХОД</span>
+        </div>
         <nav class="nav">
-            <a href="#" class="nav-link">Услуги</a>
-            <a href="#" class="nav-link">Контакты</a>
+            <a href="#" class="nav-link">ГЛАВНАЯ</a>
+            <a href="#" class="nav-link">МАСТЕРА</a>
+            <a href="#" class="nav-link">УСЛУГИ</a>
+            <a href="#" class="nav-link active">ЗАПИСЬ</a>
+            <a href="#" class="nav-link">ОТЗЫВЫ</a>
         </nav>
-
-        <button class="login-btn">Войти</button>
     </header>
 
-    <!-- Основной контент -->
     <main class="main-content">
-
-        <!-- Индикатор шагов -->
-        <section class="steps">
-            <div class="step completed">1. Выбор услуги</div>
-            <div class="step active">2. Дата и время</div>
-            <div class="step">3. Подтверждение</div>
+        
+        <section class="steps-indicator">
+            <div class="step completed"><span class="step-circle"></span><span class="step-text">Услуга</span></div>
+            <div class="step active"><span class="step-circle"></span><span class="step-text">Дата и время</span></div>
+            <div class="step"><span class="step-circle"></span><span class="step-text">Подтверждение</span></div>
         </section>
 
-        <!-- Контейнер календаря и времени -->
         <div class="booking-container">
-
+            
             <!-- Календарь -->
             <section class="calendar-section">
-
-                <div class="calendar-header">
-
-                    <button class="month-btn" id="prev-month">
-                        &larr;
-                    </button>
-
-                    <h2 class="month-title"></h2>
-
-                    <button class="month-btn" id="next-month">
-                        &rarr;
-                    </button>
-
+                <h2 class="section-title">ВЫБЕРИТЕ ДАТУ
+И ВРЕМЯ ЗАПИСИ</h2>
+                
+                <div class="month-selector">
+                    <button id="prev-month" class="nav-btn" type="button">&lt;</button>
+                    <span id="current-month-display" class="current-month">НОЯБРЬ 2026</span>
+                    <button id="next-month" class="nav-btn" type="button">&gt;</button>
                 </div>
 
-                <div class="calendar-grid">
-
-                    <!-- Календарь создается через JavaScript -->
-
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- Дни недели (они статичны, JS их не трогает) -->
+                    <div class="weekday">ПН</div><div class="weekday">ВТ</div><div class="weekday">СР</div>
+                    <div class="weekday">ЧТ</div><div class="weekday">ПТ</div><div class="weekday">СБ</div>
+                    <div class="weekday">ВС</div>
+                    <!-- Сюда JS будет вставлять дни -->
                 </div>
-
             </section>
 
-            <!-- Выбор времени -->
-            <section class="slots-section">
-
-                <h2 class="slots-title">
-                    Доступное время
-                </h2>
-
-                <div class="slots-list">
-
-                    <!-- Время создается через JavaScript -->
-
+            <!-- Время -->
+            <section class="time-section">
+                <h3 class="subsection-title">ДОСТУПНОЕ ВРЕМЯ</h3>
+                
+                <div class="time-slots" id="time-slots">
+                    <!-- Сюда JS будет вставлять кнопки времени -->
                 </div>
 
+                <!-- Нижняя панель -->
+                <aside class="summary-panel">
+                    <div class="summary-info">
+                        <span class="summary-label">Вы выбрали:</span>
+                        <span id="summary-value" class="summary-value">Дата не выбрана</span>
+                    </div>
+                    <button id="submit-btn" class="submit-btn" type="button" disabled>ДАЛЕЕ</button>
+                </aside>
             </section>
 
         </div>
-
     </main>
 
-    <!-- Нижняя панель -->
     <footer class="footer">
+        <div class="footer-logo">
+            <strong>BARBER SHOP</strong>
 
-        <div class="selection-info">
-            Выберите дату и время
+            <span>Стиль.Качество</span>
         </div>
-
-        <button class="next-btn">
-            Далее
-        </button>
-
+        <div class="footer-contacts">
+            <p>+7 (900) 123-45-67</p>
+            <p>Ул.Центральная, 10</p>
+        </div>
     </footer>
 
-    <!-- Подключение JavaScript -->
+    <!-- Подключаем скрипт в самом конце body, чтобы DOM успел загрузиться -->
     <script src="script.js"></script>
-
 </body>
 </html>

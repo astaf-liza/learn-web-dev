@@ -1,357 +1,169 @@
-// ==========================================
-// 1. ДАННЫЕ
-// ==========================================
-
-// Слоты времени для разных дней недели
-const slotsByDay = {
-    0: [
-        { time: "10:00", available: true },
-        { time: "11:30", available: true },
-        { time: "13:00", available: false },
-        { time: "14:30", available: true },
-        { time: "16:00", available: false },
-        { time: "17:30", available: true }
-    ],
-    1: [
-        { time: "09:00", available: true },
-        { time: "10:30", available: false },
-        { time: "12:00", available: true },
-        { time: "14:00", available: true },
-        { time: "16:00", available: true }
-    ],
-    2: [
-        { time: "10:00", available: true },
-        { time: "11:30", available: true },
-        { time: "13:00", available: false },
-        { time: "15:00", available: true },
-        { time: "17:00", available: true }
-    ],
-    3: [
-        { time: "09:30", available: true },
-        { time: "11:00", available: true },
-        { time: "13:30", available: false },
-        { time: "15:00", available: true },
-        { time: "17:30", available: true }
-    ],
-    4: [
-        { time: "10:00", available: true },
-        { time: "12:00", available: true },
-        { time: "14:00", available: false },
-        { time: "16:00", available: true }
-    ],
-    5: [
-        { time: "09:00", available: true },
-        { time: "11:30", available: true },
-        { time: "13:00", available: true },
-        { time: "15:30", available: false }
-    ],
-    6: [
-        { time: "10:00", available: true },
-        { time: "12:00", available: false },
-        { time: "14:30", available: true },
-        { time: "16:30", available: true }
-    ]
-};
-
-// Сегодняшняя дата
-const today = new Date();
-today.setHours(0, 0, 0, 0);
-
-// ==========================================
-// 2. СОСТОЯНИЕ
-// ==========================================
-
+// --- СОСТОЯНИЕ ---
 const state = {
-    currentYear: today.getFullYear(),
-    currentMonth: today.getMonth(),
-    selectedDate: new Date(today),
-    selectedTime: null
+    currentYear: 2026,
+    currentMonth: 10, // Ноябрь (в JS месяцы с 0)
+    selectedDate: new Date(2026, 10, 5), // Выбрано 5 ноября 2026
+    selectedTime: null,
 };
 
-// ==========================================
-// 3. ЧИСТЫЕ ФУНКЦИИ
-// ==========================================
+const monthsNames = ['ЯНВАРЬ', 'ФЕВРАЛЬ', 'МАРТ', 'АПРЕЛЬ', 'МАЙ', 'ИЮНЬ', 'ИЮЛЬ', 'АВГУСТ', 'СЕНТЯБРЬ', 'ОКТЯБРЬ', 'НОЯБРЬ', 'ДЕКАБРЬ'];
 
-// Построение сетки календаря
-function buildCalendarGrid(year, month) {
-    const firstDay = new Date(year, month, 1);
-    
-    // Понедельник — первый день недели
-    const startDay = (firstDay.getDay() + 6) % 7;
+// Хардкод слотов (какие-то доступны, какие-то нет)
+const timeSlotsData = [
+    { time: '12:00', available: false },
+    { time: '12:30', available: false },
+    { time: '13:00', available: true },
+    { time: '13:30', available: true },
+    { time: '14:00', available: true },
+    { time: '14:30', available: true },
+    { time: '15:00', available: true },
+    { time: '15:30', available: true }
+];
 
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const daysInPreviousMonth = new Date(year, month, 0).getDate();
+// DOM Элементы
+const calendarGrid = document.getElementById('calendar-grid');
+const currentMonthDisplay = document.getElementById('current-month-display');
+const timeSlotsContainer = document.getElementById('time-slots');
+const summaryValue = document.getElementById('summary-value');
+const submitBtn = document.getElementById('submit-btn');
 
-    const weeks = [];
-    let week = [];
+// Получаем сегодняшнюю дату для блокировки прошлого
+const today = new Date();
+today.setHours(0, 0, 0, 0); // Обнуляем время для точного сравнения
 
-    for (let i = 0; i < 42; i++) {
-        let day;
-        let otherMonth = false;
+// --- ФУНКЦИИ ---
 
-        if (i < startDay) {
-            day = daysInPreviousMonth - startDay + i + 1;
-            otherMonth = true;
-        } else if (i >= startDay + daysInMonth) {
-            day = i - startDay - daysInMonth + 1;
-            otherMonth = true;
-        } else {
-            day = i - startDay + 1;
-        }
-
-        week.push({
-            day: day,
-            otherMonth: otherMonth
-        });
-
-        if (week.length === 7) {
-            weeks.push(week);
-            week = [];
-        }
-    }
-
-    return weeks;
-}
-
-// Сравнение двух дат
-function compareDates(a, b) {
-    const d1 = new Date(a.getFullYear(), a.getMonth(), a.getDate());
-    const d2 = new Date(b.getFullYear(), b.getMonth(), b.getDate());
-
-    if (d1 < d2) return -1;
-    if (d1 > d2) return 1;
-
-    return 0;
-}
-
-// Проверка, можно ли выбрать дату
-function isSelectable(date) {
-    return compareDates(date, today) >= 0;
-}
-
-// Проверка, является ли дата выбранной
-function isSelected(date) {
-    return state.selectedDate &&
-        date.getFullYear() === state.selectedDate.getFullYear() &&
-        date.getMonth() === state.selectedDate.getMonth() &&
-        date.getDate() === state.selectedDate.getDate();
-}
-
-// Форматирование даты на русском языке
-function formatDate(date) {
-    return new Intl.DateTimeFormat("ru-RU", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    }).format(date);
-}
-
-// ==========================================
-// 4. ОТРИСОВКА И ОБРАБОТЧИКИ
-// ==========================================
-
-// Элементы страницы
-const calendarGrid = document.querySelector(".calendar-grid");
-const monthTitle = document.querySelector(".month-title");
-const slotsList = document.querySelector(".slots-list");
-const selectionInfo = document.querySelector(".selection-info");
-
-const monthButtons = document.querySelectorAll(".month-btn");
-
-// Отрисовка календаря
+// 1. Отрисовка календаря
 function renderCalendar() {
-    const monthDate = new Date(
-        state.currentYear,
-        state.currentMonth,
-        1
-    );
+    // Обновляем заголовок
+    currentMonthDisplay.textContent = `${monthsNames[state.currentMonth]} ${state.currentYear}`;
 
-    monthTitle.textContent = new Intl.DateTimeFormat("ru-RU", {
-        month: "long",
-        year: "numeric"
-    }).format(monthDate);
+    // Очищаем старые дни (оставляем первые 7 элементов - дни недели)
+    const dayCells = calendarGrid.querySelectorAll('.day-cell');
+    dayCells.forEach(cell => cell.remove());
 
-    const weekdays = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+    const daysInMonth = new Date(state.currentYear, state.currentMonth + 1, 0).getDate();
+    let firstDayIndex = new Date(state.currentYear, state.currentMonth, 1).getDay();
+    firstDayIndex = firstDayIndex === 0 ? 6 : firstDayIndex - 1; // Пн = 0, Вс = 6
 
-    let html = "";
-
-    // Названия дней недели
-    weekdays.forEach(day => {
-        html += `<div class="weekday">${day}</div>`;
-    });
-
-    // Числа календаря
-    const weeks = buildCalendarGrid(
-        state.currentYear,
-        state.currentMonth
-    );
-
-    weeks.forEach(week => {
-        week.forEach(cell => {
-            const date = new Date(
-                state.currentYear,
-                state.currentMonth,
-                cell.day
-            );
-
-            let classes = "day-cell";
-
-            if (cell.otherMonth) {
-                classes += " other-month";
-                classes += " disabled";
-            } else if (!isSelectable(date)) {
-                classes += " disabled";
-            }
-
-            if (!cell.otherMonth && isSelected(date)) {
-                classes += " selected";
-            }
-
-            html += `
-                <div
-                    class="${classes}"
-                    data-day="${cell.day}"
-                >
-                    ${cell.day}
-                </div>
-            `;
-        });
-    });
-
-    calendarGrid.innerHTML = html;
-
-    // Обработчики кликов по датам
-    document.querySelectorAll(".day-cell:not(.disabled)")
-        .forEach(cell => {
-            cell.addEventListener("click", onDayClick);
-        });
-}
-
-// Выбор дня
-function onDayClick(event) {
-    const day = Number(event.currentTarget.dataset.day);
-
-    state.selectedDate = new Date(
-        state.currentYear,
-        state.currentMonth,
-        day
-    );
-
-    // При смене дня время сбрасывается
-    state.selectedTime = null;
-
-    renderCalendar();
-    renderSlots();
-    updateSelectionInfo();
-}
-
-// Отрисовка доступного времени
-function renderSlots() {
-    if (!state.selectedDate) {
-        slotsList.innerHTML = "<p>Сначала выберите дату</p>";
-        return;
+    // Добавляем пустые ячейки в начале
+    for (let i = 0; i < firstDayIndex; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'day-cell empty';
+        calendarGrid.appendChild(emptyCell);
     }
 
-    const weekday = state.selectedDate.getDay();
-    const slots = slotsByDay[weekday];
+    // Отрисовываем дни
+    for (let i = 1; i <= daysInMonth; i++) {
+        const dayCell = document.createElement('div');
+        dayCell.className = 'day-cell';
+        dayCell.textContent = i;
 
-    let html = "";
+        const cellDate = new Date(state.currentYear, state.currentMonth, i);
+        
+        // Проверка, совпадает ли дата с выбранной
+        const isSelected = state.selectedDate && 
+                           cellDate.getDate() === state.selectedDate.getDate() && 
+                           cellDate.getMonth() === state.selectedDate.getMonth() && 
+                           cellDate.getFullYear() === state.selectedDate.getFullYear();
 
-    slots.forEach(slot => {
-        let classes = "slot-btn";
+        if (isSelected) {
+            dayCell.classList.add('selected');
+        }
+
+        // Проверка на прошлое
+        if (cellDate < today) {
+            dayCell.classList.add('disabled');
+        } else {
+            // Если день не прошел, вешаем обработчик клика
+            dayCell.addEventListener('click', () => onDayClick(cellDate));
+        }
+
+        calendarGrid.appendChild(dayCell);
+    }
+}
+
+// 2. Клик по дню
+function onDayClick(date) {
+    state.selectedDate = date;
+    state.selectedTime = null; // ОБЯЗАТЕЛЬНО сбрасываем время при смене дня!
+    
+    renderCalendar(); // Перерисовываем, чтобы обновить выделение
+    renderTimeSlots(); // Перерисовываем слоты (время сбросилось)
+    updateSummary();   // Обновляем нижнюю панель
+}
+
+// 3. Отрисовка слотов времени
+function renderTimeSlots() {
+    timeSlotsContainer.innerHTML = ''; // Очищаем
+
+    timeSlotsData.forEach(slot => {
+        const btn = document.createElement('button');
+        btn.className = 'time-btn';
+        btn.textContent = slot.time;
+        btn.type = 'button';
 
         if (!slot.available) {
-            classes += " busy";
+            btn.classList.add('unavailable');
+            btn.disabled = true;
+        } else {
+            if (state.selectedTime === slot.time) {
+                btn.classList.add('selected');
+            }
+            
+            //клика по свободному времени
+            btn.addEventListener('click', () => {
+                state.selectedTime = slot.time;
+                renderTimeSlots(); // Перерисовать для обновления класса selected
+                updateSummary();
+            });
         }
 
-        if (slot.time === state.selectedTime) {
-            classes += " selected";
-        }
-
-        html += `
-            <button
-                class="${classes}"
-                data-time="${slot.time}"
-                ${!slot.available ? "disabled" : ""}
-            >
-                ${slot.time}
-            </button>
-        `;
+        timeSlotsContainer.appendChild(btn);
     });
-
-    slotsList.innerHTML = html;
-
-    // Обработчики выбора времени
-    document.querySelectorAll(".slot-btn:not(.busy)")
-        .forEach(button => {
-            button.addEventListener("click", onSlotClick);
-        });
 }
 
-// Выбор времени
-function onSlotClick(event) {
-    state.selectedTime = event.currentTarget.dataset.time;
-
-    renderSlots();
-    updateSelectionInfo();
-}
-
-// Обновление нижней панели
-function updateSelectionInfo() {
+// 4. Обновление нижней панели
+function updateSummary() {
     if (!state.selectedDate) {
-        selectionInfo.innerHTML = "Выберите дату";
+        summaryValue.textContent = 'Дата не выбрана';
+        submitBtn.disabled = true;
         return;
     }
 
-    let text = `Выбрано: <strong>${formatDate(state.selectedDate)}`;
-
+    const day = state.selectedDate.getDate();
+    const month = monthsNames[state.selectedDate.getMonth()].toLowerCase();
+    
     if (state.selectedTime) {
-        text += ` • ${state.selectedTime}`;
+        summaryValue.textContent = `${day} ${month}, ${state.selectedTime}`;
+        submitBtn.disabled = false; // Разрешено нажать "Далее"
     } else {
-        text += " • время не выбрано";
+        summaryValue.textContent = `${day} ${month} (время не выбрано)`;
+        submitBtn.disabled = true;  // Запрещено, пока не выбрано время
     }
-
-    text += "</strong>";
-
-    selectionInfo.innerHTML = text;
 }
 
-// Переключение месяцев
-function changeMonth(direction) {
-    state.currentMonth += direction;
-
+// 5. Листание месяцев
+document.getElementById('prev-month').addEventListener('click', () => {
+    state.currentMonth--;
     if (state.currentMonth < 0) {
         state.currentMonth = 11;
         state.currentYear--;
     }
+    renderCalendar();
+});
 
+document.getElementById('next-month').addEventListener('click', () => {
+    state.currentMonth++;
     if (state.currentMonth > 11) {
         state.currentMonth = 0;
         state.currentYear++;
     }
-
     renderCalendar();
-}
-
-// Обработчики кнопок месяцев
-monthButtons[0].addEventListener("click", () => {
-    changeMonth(-1);
 });
 
-monthButtons[1].addEventListener("click", () => {
-    changeMonth(1);
-});
-
-// ==========================================
-// 5. ИНИЦИАЛИЗАЦИЯ
-// ==========================================
-
-function init() {
-    renderCalendar();
-    renderSlots();
-    updateSelectionInfo();
-}
-
-// Запуск программы
-init();
+// --- ИНИЦИАЛИЗАЦИЯ ---
+// Запускаем всё при загрузке страницы
+renderCalendar();
+renderTimeSlots();
+updateSummary(); Обработчик

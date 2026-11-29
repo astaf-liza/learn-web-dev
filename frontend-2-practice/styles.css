@@ -1,232 +1,97 @@
-/* =================================
-   1. ОБЩИЕ НАСТРОЙКИ
-================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
-}
-
+/* --- БАЗОВЫЕ НАСТРОЙКИ --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f4f4f4;
+    display: flex; flex-direction: column; align-items: center;
     min-height: 100vh;
-    background: linear-gradient(135deg, #eef3ff, #f8faff);
-    color: #26334d;
-    display: flex;
-    flex-direction: column;
 }
 
-/* =================================
-   2. ШАПКА САЙТА
-================================= */
-
+/* --- ШАПКА --- */
 .header {
-    width: 100%;
-    min-height: 80px;
-    padding: 15px 7%;
-    background: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 3px 15px rgba(30, 50, 90, 0.07);
+    width: 100%; max-width: 1100px; background-color: #fff;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 40px; border-bottom: 1px solid #eaeaea;
+    margin-top: 20px; border-radius: 12px 12px 0 0;
 }
+.logo { display: flex; flex-direction: column; }
+.logo-title { font-size: 18px; font-weight: 700; color: #000; letter-spacing: 1px; }
+.logo-subtitle { font-size: 10px; color: #888; letter-spacing: 1px; margin-top: 2px; }
+.nav { display: flex; gap: 25px; }
+.nav-link { text-decoration: none; color: #888; font-size: 11px; font-weight: 700; text-transform: uppercase; transition: color 0.3s ease; }
+.nav-link:hover { color: #000; }
+.nav-link.active { color: #000; border-bottom: 2px solid #000; padding-bottom: 4px; }
 
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    color: #4263eb;
-}
-
-.nav {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-}
-
-.nav-link {
-    text-decoration: none;
-    color: #596579;
-    font-size: 15px;
-    font-weight: 500;
-    transition: 0.3s;
-}
-
-.nav-link:hover {
-    color: #4263eb;
-}
-
-.login-btn {
-    padding: 11px 25px;
-    background: #4263eb;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.login-btn:hover {
-    background: #304fc9;
-    transform: translateY(-2px);
-}
-
-/* =================================
-   3. ОСНОВНАЯ ЧАСТЬ
-================================= */
-
+/* --- ОСНОВНОЙ КОНТЕНТ --- */
 .main-content {
-    width: 100%;
-    max-width: 1100px;
-    margin: 45px auto;
-    padding: 0 25px;
-    flex: 1;
+    width: 100%; max-width: 1100px; background-color: #fafafa;
+    padding: 40px; border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); flex-grow: 1;
 }
 
-/* =================================
-   4. ИНДИКАТОР ШАГОВ
-================================= */
+.steps-indicator { display: flex; justify-content: center; gap: 40px; margin-bottom: 40px; }
+.step { display: flex; align-items: center; gap: 10px; color: #aaa; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.step-circle { width: 12px; height: 12px; border-radius: 50%; background-color: #ccc; }
+.step.active { color: #000; }
+.step.active .step-circle { background-color: #000; box-shadow: 0 0 0 4px rgba(0,0,0,0.1); }
 
-.steps {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 55px;
-    margin-bottom: 35px;
-    padding: 20px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(30, 50, 90, 0.05);
+.booking-container { display: flex; gap: 40px; max-width: 900px; margin: 0 auto; }
+.calendar-section, .time-section {
+    flex: 1; background-color: #fff; padding: 30px;
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: 1px solid #f0f0f0; display: flex; flex-direction: column;
 }
+.section-title { font-size: 14px; font-weight: 700; text-transform: uppercase; margin-bottom: 20px; line-height: 1.4; }
+.subsection-title { font-size: 12px; font-weight: 700; color: #555; margin-bottom: 20px; }
 
-.step {
-    color: #a0a9ba;
-    font-size: 15px;
-    font-weight: 600;
-    padding-bottom: 8px;
-}
+/* --- КАЛЕНДАРЬ --- */
+.month-selector { display: flex; justify-content: space-between; align-items: center; background-color: #f8f9fa; padding: 10px 15px; border-radius: 8px; margin-bottom: 20px; }
+.nav-btn { background-color: #fff; border: 1px solid #ddd; border-radius: 6px; width: 30px; height: 30px; display: flex; justify-content: center; align-items: center; cursor: pointer; font-weight: bold; transition: all 0.2s ease; }
+.nav-btn:hover { background-color: #000; color: #fff; border-color: #000; }
+.current-month { font-size: 13px; font-weight: 700; }
 
-.step.completed {
-    color: #2eae83;
-}
-
-.step.active {
-    color: #4263eb;
-    border-bottom: 3px solid #4263eb;
-}
-
-/* =================================
-   5. БЛОК КАЛЕНДАРЯ
-================================= */
-
-.booking-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: stretch;
-    gap: 30px;
-    padding: 35px;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 8px 30px rgba(30, 50, 90, 0.08);
-}
-
-/* Левая колонка */
-
-.calendar-section {
-    flex: 1.4;
-    min-width: 0;
-}
-
-/* Правая колонка */
-
-.slots-section {
-    flex: 1;
-    min-width: 0;
-    padding-left: 30px;
-    border-left: 1px solid #edf0f6;
-}
-
-/* =================================
-   6. ЗАГОЛОВОК КАЛЕНДАРЯ
-================================= */
-
-.calendar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-}
-
-.month-title {
-    font-size: 22px;
-    font-weight: 700;
-    color: #26334d;
-    text-transform: capitalize;
-}
-
-.month-btn {
-    width: 38px;
-    height: 38px;
-    border: none;
-    border-radius: 10px;
-    background: #edf1ff;
-    color: #4263eb;
-    font-size: 22px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.month-btn:hover {
-    background: #4263eb;
-    color: white;
-}
-
-/* =================================
-   7. СЕТКА КАЛЕНДАРЯ
-================================= */
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 8px;
-    text-align: center;
-}
-
-.weekday {
-    padding: 12px 0;
-    color: #8b95a8;
-    font-size: 13px;
-    font-weight: 700;
-}
-
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
+.weekday { font-size: 10px; font-weight: 700; color: #aaa; padding-bottom: 10px; }
 .day-cell {
-    min-width: 0;
-    aspect-ratio: 1 / 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    color: #46536b;
-    cursor: pointer;
-    transition: 0.2s;
+    display: flex; justify-content: center; align-items: center; height: 36px;
+    font-size: 13px; font-weight: 600; border-radius: 8px; cursor: pointer;
+    transition: all 0.2s ease; border: 1px solid transparent;
 }
+.day-cell:hover:not(.disabled):not(.empty) { background-color: #f0f0f0; }
+.day-cell.selected { background-color: #000; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.day-cell.disabled { color: #ccc; cursor: not-allowed; text-decoration: line-through; }
+.day-cell.empty { cursor: default; }
 
-.day-cell:hover:not(.disabled) {
-    background: #e9eeff;
-    color: #4263eb;
+/* --- ВРЕМЯ --- */
+.time-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px; }
+.time-btn {
+    padding: 12px; background-color: #f8f9fa; border: 1px solid transparent;
+    border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s ease; font-family: inherit;
 }
+.time-btn:hover:not(.unavailable) { background-color: #fff; border-color: #000; }
+.time-btn.selected { background-color: #000; color: #fff; }
+.time-btn.unavailable { background-color: #f0f0f0; color: #bbb; cursor: not-allowed; text-decoration: lineh; }
 
-.day-cell.selected {
-    background: #4263eb;
-    color: white;
-    box-shadow: 0 4px 12px rgba(66, 99, 235, 0.3);
+/* --- НИЖНЯЯ ПАНЕЛЬ --- */
+.summary-panel { background-color: #f8f9fa; padding: 20px; border-radius: 8px; display: flex; flex-direction: column; gap: 15px; border: 1px solid #eee; margin-top: auto; }
+.summary-info { display: flex; flex-direction: column; gap: 5px; }
+.summary-label { font-size: 11px; color: #888; text-transform: uppercase; }
+.summary-value { font-size: 14px; font-weight: 700; }
+.submit-btn { width: 100%; padding: 14px; background-color: #000; color: #fff; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: background-color 0.3s ease; font-family: inherit; }
+.submit-btn:hover:not(:disabled) { background-color: #333; }
+.submit-btn:disabled { background-color: #ccc; cursor: not-allowed; }
+
+/* --- ПОДВАЛ --- */
+.footer { width: 100%; max-width: 1100px; background-color: #111; color: #fff; display: flex; justify-content: space-between; padding: 30px 40px; border-radius: 12px; margin-top: 20px; margin-bottom: 20px; }
+.footer-logo strong { font-size: 16px; }
+.footer-logo span { font-size: 10px; color: #888; }
+.footer-contacts { text-align: right; font-size: 12px; line-height: 1.6; color: #bbb; }
+
+@media (max-width: 800px) {
+    .booking-container { flex-direction: column; }
+    .header { flex-direction: column; gap: 20px; padding: 20px; }
+    .steps-indicator { flex-direction: column; gap: 15px; align-items: flex-start; }
+    .footer { flex-direction: column; gap: 20px; text-align: left; }
+    .footer-contacts { text-align: left; }
 }
-
-.day-cell.disabled {
-    color: #d3d8e2;
-    cursor: not-allowed;
-    pointer-events: none;
