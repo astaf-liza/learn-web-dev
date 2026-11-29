@@ -1,10 +1,10 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import apiMiddleware from "./server/server.js";
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { apiServerPlugin } from './server/server.js';
 
 export default defineConfig({
-  plugins: [react(), apiMiddleware()],
+  plugins: [react(), apiServerPlugin()],
   server: {
-    port: 3000,
+    port: 3000, // Порт из задания
   },
 });
