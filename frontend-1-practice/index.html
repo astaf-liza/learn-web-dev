@@ -1,89 +1,161 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Shop - Выбор даты и времени</title>
+    <!-- Подключаем шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Подключаем стили (убедитесь, что файл называется styles.css) -->
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Шапка -->
+
+    <!-- Шапка сайта -->
     <header class="header">
-        <div class="logo">Мой Сервис</div>
+        <div class="logo">
+            <strong class="logo-title">BARBER SHOP</strong>
+            <span class="logo-subtitle">МУЖСКОЙ СТИЛЬ И УХОД</span>
+        </div>
         <nav class="nav">
-            <a href="#" class="nav-link">Услуги</a>
-            <a href="#" class="nav-link">Контакты</a>
+            <a href="#" class="nav-link">ГЛАВНАЯ</a>
+            <a href="#" class="nav-link">МАСТЕРА</a>
+            <a href="#" class="nav-link">УСЛУГИ</a>
+            <a href="#" class="nav-link active">ЗАПИСЬ</a>
+            <a href="#" class="nav-link">ОТЗЫВЫ</a>
         </nav>
-        <button class="login-btn">Войти</button>
     </header>
 
     <!-- Основной контент -->
     <main class="main-content">
-        <!-- Индикатор шагов -->
-        <section class="steps">
-            <div class="step completed">1. Выбор услуг</div>
-            <div class="step active">2. Дата и время</div>
-            <div class="step">3. Подтверждение</div>
+        
+        <!-- Индикатор шагов (как в макете) -->
+        <section class="steps-indicator">
+            <div class="step completed">
+                <span class="step-circle"></span>
+                <span class="step-text">Услуга</span>
+            </div>
+            <div class="step active">
+                <span class="step-circle"></span>
+                <span class="step-text">Дата и время</span>
+            </div>
+            <div class="step">
+                <span class="step-circle"></span>
+                <span class="step-text">Подтверждение</span>
+            </div>
         </section>
 
+        <!-- Блок бронирования -->
         <div class="booking-container">
+            
             <!-- Левая колонка: Календарь -->
             <section class="calendar-section">
-                <div class="calendar-header">
-                    <button class="month-btn">&larr;</button>
-                    <h2 class="month-title">Октябрь 2026</h2>
-                    <button class="month-btn">&rarr;</button>
-                </div>
+                <h2 class="section-title">ВЫБЕРИТЕ ДАТУ
+И ВРЕМЯ ЗАПИСИ</h2>
                 
+                <div class="month-selector">
+                    <button class="nav-btn" type="button">&lt;</button>
+                    <span class="current-month">НОЯБРЬ 2026</span>
+                    <button class="nav-btn" type="button">&gt;</button>
+                </div>
+
                 <div class="calendar-grid">
                     <!-- Дни недели -->
-                    <div class="weekday">Пн</div>
-                    <div class="weekday">Вт</div>
-                    <div class="weekday">Ср</div>
-                    <div class="weekday">Чт</div>
-                    <div class="weekday">Пт</div>
-                    <div class="weekday">Сб</div>
-                    <div class="weekday">Вс</div>
+                    <div class="weekday">ПН</div>
+                    <div class="weekday">ВТ</div>
+                    <div class="weekday">СР</div>
+                    <div class="weekday">ЧТ</div>
+                    <div class="weekday">ПТ</div>
+                    <div class="weekday">СБ</div>
+                    <div class="weekday">ВС</div>
+
+                    <!-- Пустые ячейки в начале месяца (если 1-е число не Понедельник) -->
+                    <div class="day-cell empty"></div>
+                    <div class="day-cell empty"></div>
+
+                    <!-- Дни месяца (захардкожены согласно чек-листу) -->
+                    <div class="day-cell disabled">1</div>
+                    <div class="day-cell disabled">2</div>
+                    <div class="day-cell disabled">3</div>
+                    <div class="day-cell disabled">4</div>
                     
-                    <!-- Числа (для примера несколько) -->
-                    <div class="day-cell empty"></div>
-                    <div class="day-cell empty"></div>
-                    <div class="day-cell">1</div>
-                    <div class="day-cell">2</div>
-                    <div class="day-cell">3</div>
-                    <div class="day-cell">4</div>
-                    <div class="day-cell">5</div>
+                    <!-- Выбранный день -->
+                    <div class="day-cell selected">5</div>
+                    
                     <div class="day-cell">6</div>
-                    <div class="day-cell selected">7</div>
+                    <div class="day-cell">7</div>
                     <div class="day-cell">8</div>
                     <div class="day-cell">9</div>
                     <div class="day-cell">10</div>
                     <div class="day-cell">11</div>
                     <div class="day-cell">12</div>
+                    <div class="day-cell">13</div>
+                    <div class="day-cell">14</div>
+                    <div class="day-cell">15</div>
+                    <div class="day-cell">16</div>
+                    <div class="day-cell">17</div>
+                    <div class="day-cell">18</div>
+                    <div class="day-cell">19</div>
+                    <div class="dayl">20</div>
+                    <div class="day-cell">21</div>
+                    <div class="day-cell">22</div>
+                    <div class="day-cell">23</div>
+                    <div class="day-cell">24</div>
+                    <div class="day-cell">25</div>
+                    <div class="day-cell">26</div>
+                    <div class="day-cell">27</div>
+                    <div class="day-cell">28</div>
+                    <div class="day-cell">29</div>
+                    <div class="day-cell">30</div>
                 </div>
             </section>
 
-            <!-- Правая колонка: Слоты времени -->
-            <section class="slots-section">
-                <h2 class="slots-title">Доступное время</h2>
-                <div class="slots-list">
-                    <button class="slot-btn">10:00</button>
-                    <button class="slot-btn">11:30</button>
-                    <button class="slot-btn busy" disabled>13:00</button>
-                    <button class="slot-btn">14:30</button>
-                    <button class="slot-btn busy" disabled>16:00</button>
-                    <button class="slot-btn">17:30</button>
+            <!-- Правая колонка: Время -->
+            <section class="time-section">
+                <h3 class="subsection-title">ДОСТУПНОЕ ВРЕМЯ</h3>
+                
+                <div class="time-slots">
+                    <!-- Занятые слоты -->
+                    <button class="time-btn disabled" type="button" disabled>12:00</button>
+                    <button class="time-btn disabled" type="button" disabled>12:30</button>
+                    
+                    <!-- Свободные слоты -->
+                    <button class="time-btn" type="button">13:00</button>
+                    <button class="time-btn" type="button">13:30</button>
+                    
+                    <!-- Выбранный слот -->
+                    <button class="time-btn selected" type="button">14:00</button>
+                    
+                    <button class="time-btn" type="button">14:30</button>
+                    <button class="time-btn" type="button">15:00</button>
+                    <button class="time-btn" type="button">15:30</button>
                 </div>
+
+                <!-- Нижняя панель с выбранной датой и кнопкой -->
+                <aside class="summary-panel">
+                    <div class="summary-info">
+                        <span class="summary-label">Вы выбрали:</span>
+                        <span class="summary-value">5 ноября, 14:00</span>
+                    </div>
+                    <button class="submit-btn" type="button">ДАЛЕЕ</button>
+                </aside>
             </section>
+
         </div>
     </main>
 
-    <!-- Нижняя панель (Подвал) -->
+    <!-- Подвал -->
     <footer class="footer">
-        <div class="selection-info">
-            Выбрано: <strong>7 октября, 10:00</strong>
+        <div class="footer-logo">
+            <strong>BARBER SHOP</strong>
+
+            <span>Стиль.Качество</span>
         </div>
-        <button class="next-btn">Далее</button>
+        <div class="footer-contacts">
+            <p>+7 (900) 123-45-67</p>
+            <p>Ул.Центральная, 10</p>
+        </div>
     </footer>
+
 </body>
-</html>
+</html>-cel
