@@ -1,308 +1,106 @@
+
+/* --- Шрифт --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap'); /* --- БАЗОВЫЕ НАСТРОЙКИ --- */
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #eef2ff, #f8faff);
-    color: #263248;
-    min-width: 320px;
-    min-height: 100vh;
-}
-
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
-
-button:disabled {
-    cursor: not-allowed;
-}
-
-#root {
-    min-height: 100vh;
-}
-
-.app {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.header {
-    background: white;
-    padding: 20px 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: #315ee8;
-}
-
-.nav {
-    display: flex;
-    gap: 30px;
-}
-
-.nav a {
-    text-decoration: none;
-    color: #596579;
-    font-size: 15px;
-}
-
-.login-btn {
-    background: #315ee8;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 11px 22px;
-}
-
-.main-content {
-    width: 90%;
-    max-width: 1150px;
-    margin: 40px auto;
-    flex: 1;
-}
-
-.steps {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f4f4f4;
     display: flex;
     justify-content: center;
-    gap: 35px;
-    margin-bottom: 35px;
-    color: #8993a5;
+    min-height: 100vh;
 }
 
-.step {
-    font-size: 15px;
-}
-
-.step.active {
-    color: #315ee8;
-    font-weight: bold;
-}
-
-.booking-container {
+.app-container {
+    width: 100%;
+    max-width: 1100px;
+    background-color: #fafafa;
     display: flex;
-    background: white;
-    border-radius: 18px;
-    padding: 35px;
-    box-shadow: 0 8px 30px rgba(35, 55, 100, 0.08);
-    gap: 35px;
+    flex-direction: column;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    overflow: hidden;
 }
 
-.calendar-section {
-    flex: 1.4;
+/* --- ШАПКА --- */
+.header {
+    background-color: #fff;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 40px; border-bottom: 1px solid #eaeaea;
 }
+.logo { display: flex; flex-direction: column; }
+.logo-title { font-size: 18px; font-weight: 700; color: #000; letter-spacing: 1px; }
+.logo-subtitle { font-size: 10px; color: #888; letter-spacing: 1px; margin-top: 2px; }
+.nav { display: flex; gap: 25px; }
+.nav-link { text-decoration: none; color: #888; font-size: 11px; font-weight: 700; text-transform: uppercase; transition: color 0.3s ease; }
+.nav-link:hover { color: #000; }
+.nav-link.active { color: #000; border-bottom: 2px solid #000; padding-bottom: 4px; }
 
-.slots-section {
-    flex: 1;
-    border-left: 1px solid #e8ebf2;
-    padding-left: 35px;
+/* --- ОСНОВНОЙ КОНТЕНТ --- */
+.main-content {
+    padding: 40px; flex-grow: 1;
 }
+.steps-indicator { display: flex; justify-content: center; gap: 40px; margin-bottom: 40px; }
+.step { display: flex; align-items: center; gap: 10px; color: #aaa; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.step-circle { width: 12px; height: 12px; border-radius: 50%; background-color: #ccc; }
+.step.active { color: #000; }
+.step.active .step-circle { background-color: #000; box-shadow: 0 0 0 4px rgba(0,0,0,0.1); }
 
-.section-title {
-    font-size: 22px;
-    margin-bottom: 25px;
+.booking-container { display: flex; gap: 40px; max-width: 900px; margin: 0 auto; }
+.calendar-section, .time-section {
+    flex: 1; background-color: #fff; padding: 30px;
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: 1px solid #f0f0f0; display: flex; flex-direction: column;
 }
+.section-title { font-size: 14px; font-weight: 700; text-transform: uppercase; margin-bottom: 20px; line-height: 1.4; }
+.subsection-title { font-size: 12px; font-weight: 700; color: #555; margin-bottom: 20px; }
 
-.calendar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 25px;
-}
+/* --- КАЛЕНДАРЬ --- */
+.month-selector { display: flex; justify-content: space-between; align-items: center; background-color: #f8f9fa; padding: 10px 15px; border-radius: 8px; margin-bottom: 20px; }
+.nav-btn { background-color: #fff; border: 1px solid #ddd; border-radius: 6px; width: 30px; height: 30px; display: flex; justify-content: center; align-items: center; cursor: pointer; font-weight: bold; transition: all 0.2s ease; }
+.nav-btn:hover { background-color: #000; color: #fff; border-color: #000; }
+.current-month { font-size: 13px; font-weight: 700; }
 
-.month-title {
-    font-size: 20px;
-    font-weight: bold;
-    text-transform: capitalize;
-}
-
-.month-btn {
-    width: 36px;
-    height: 36px;
-    border: none;
-    border-radius: 8px;
-    background: #eef2ff;
-    color: #315ee8;
-    font-size: 20px;
-}
-
-.month-btn:hover {
-    background: #dce5ff;
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
-}
-
-.weekday {
-    text-align: center;
-    color: #8993a5;
-    font-size: 13px;
-    padding: 10px 0;
-}
-
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
+.weekday { font-size: 10px; font-weight: 700; color: #aaa; padding-bottom: 10px; }
 .day-cell {
-    min-height: 43px;
-    border: none;
-    border-radius: 9px;
-    background: white;
-    color: #263248;
-    font-size: 15px;
+    display: flex; justify-content: center; align-items: center; height: 36px;
+    font-size: 13px; font-weight: 600; border-radius: 8px; cursor: pointer;
+    transition: all 0.2s ease; border: 1px solid transparent;
 }
+.day-cell:hover:not(.disabled):not(.empty) { background-color: #f0f0f0; }
+.day-cell.selected { background-color: #000; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.day-cell.disabled { color: #ccc; cursor: not-allowed; text-decoration: line-through; }
+.day-cell.empty { cursor: default; }
 
-.day-cell:hover:not(:disabled) {
-    background: #eef2ff;
+/* --- ВРЕМЯ --- */
+.time-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px; }
+.time-btn {
+    padding: 12px; background-color: #f8f9fa; border: 1px solid transparent;
+    border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s ease; font-family: inherit;
 }
+.time-btn:hover:not(.unavailable) { background-color: #fff; border-color: #000; }
+.time-btn.selected { background-color: #000; color: #fff; }
+.time-btn.unavailable { background-color: #f0f0f0; color: #bbb; cursor: not-allowed;-decoration: line-through; }
 
-.day-cell.selected {
-    background: #315ee8;
-    color: white;
-    font-weight: bold;
-}
+/* --- НИЖНЯЯ ПАНЕЛЬ --- */
+.summary-panel { background-color: #f8f9fa; padding: 20px; border-radius: 8px; display: flex; flex-direction: column; gap: 15px; border: 1px solid #eee; margin-top: auto; }
+.summary-info { display: flex; flex-direction: column; gap: 5px; }
+.summary-label { font-size: 11px; color: #888; text-transform: uppercase; }
+.summary-value { font-size: 14px; font-weight: 700; }
+.submit-btn { width: 100%; padding: 14px; background-color: #000; color: #fff; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: background-color 0.3s ease; font-family: inherit; }
+.submit-btn:hover:not(:disabled) { background-color: #333; }
+.submit-btn:disabled { background-color: #ccc; cursor: not-allowed; }
 
-.day-cell:disabled,
-.day-cell.other-month {
-    color: #c8ced9;
-    background: #f7f8fa;
-    cursor: not-allowed;
-}
+/* --- ПОДВАЛ --- */
+.footer { background-color: #111; color: #fff; display: flex; justify-content: space-between; padding: 30px 40px; }
+.footer-logo strong { font-size: 16px; }
+.footer-logo span { font-size: 10px; color: #888; }
+.footer-contacts { text-align: right; font-size: 12px; line-height: 1.6; color: #bbb; }
 
-.slots-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-}
-
-.slot-btn {
-    padding: 13px;
-    border: 1px solid #dce2ed;
-    border-radius: 9px;
-    background: white;
-    color: #263248;
-    font-size: 15px;
-}
-
-.slot-btn:hover:not(:disabled) {
-    border-color: #315ee8;
-    color: #315ee8;
-}
-
-.slot-btn.selected {
-    background: #315ee8;
-    color: white;
-    border-color: #315ee8;
-}
-
-.slot-btn:disabled,
-.slot-btn.busy {
-    background: #f2f3f5;
-    color: #b6bdc9;
-    border-color: #e5e7eb;
-    text-decoration: line-through;
-    cursor: not-allowed;
-}
-
-.footer {
-    background: white;
-    padding: 22px 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.04);
-}
-
-.selection-info {
-    color: #596579;
-    font-size: 15px;
-}
-
-.next-btn {
-    background: #315ee8;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    padding: 14px 35px;
-    font-size: 15px;
-}
-
-.next-btn:hover:not(:disabled) {
-    background: #244bc5;
-}
-
-.next-btn:disabled {
-    background: #b8c5e8;
-}
-
-@media screen and (max-width: 750px) {
-    .header {
-        padding: 16px 5%;
-    }
-
-    .nav {
-        display: none;
-    }
-
-    .main-content {
-        width: 94%;
-        margin: 25px auto;
-    }
-
-    .booking-container {
-        flex-direction: column;
-        padding: 22px;
-    }
-
-    .slots-section {
-        border-left: none;
-        border-top: 1px solid #e8ebf2;
-        padding-left: 0;
-        padding-top: 25px;
-    }
-
-    .footer {
-        gap: 15px;
-        padding: 18px 5%;
-    }
-
-    .steps {
-        gap: 15px;
-        flex-wrap: wrap;
-    }
-}
-
-@media screen and (max-width: 400px) {
-    .booking-container {
-        padding: 15px;
-    }
-
-    .slots-list {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-    }
-
-    .day-cell {
-        min-height: 36px;
-        font-size: 13px;
-    }
-
-    .footer {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .next-btn {
-        width: 100%;
-    }
-}

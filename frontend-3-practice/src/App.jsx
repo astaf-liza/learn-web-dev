@@ -1,250 +1,190 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 
-const timeSlots = [
-    "09:00", "10:00",
-    "11:00", "12:00",
-    "13:00", "14:00",
-    "15:00", "16:00",
-    "17:00", "18:00"
+// Данные слотов (перенесли из нативной версии)
+const timeSlotsData = [
+  { time: '12:00', available: false },
+  { time: '12:30', available: false },
+  { time: '13:00', available: true },
+  { time: '13:30', available: true },
+  { time: '14:00', available: true },
+  { time: '14:30', available: true },
+  { time: '15:00', available: true },
+  { time: '15:30', available: true }
 ];
 
-const busySlots = ["10:00", "13:00", "16:00"];
+const MONTHS = ['ЯНВАРЬ', 'ФЕВРАЛЬ', 'МАРТ', 'АПРЕЛЬ', 'МАЙ', 'ИЮНЬ', 'ИЮЛЬ', 'АВГУСТ', 'СЕНТЯБРЬ', 'ОКТЯБРЬ', 'НОЯБРЬ', 'ДЕКАБРЬ'];
+const WEEKDAYS = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
 
-const weekdays = [
-    "Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"
-];
+export default function App() {
+  // 1. Состояния (вместо глобальных переменных)
+  // Выбранная дата (по умолчанию 5 ноября 2026)
+  const [selectedDate, setSelectedDate] = useState(new Date(2026, 10, 5)); 
+  // Выбранное время (по умолчанию null)
+  const [selectedTime, setSelectedTime] = useState(null);
+  
+  // Состояние для отображаемого месяца (чтобы можно было листать)
+  const [viewDate, setViewDate] = useState(new Date(2026, 10, 1));
 
-function dateKey(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
+  // Получаем "сегодня" для блокировки прошлых дней
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
 
-    return `${year}-${month}-${day}`;
-}
+  // 2. Обработчики (вместо addEventListener)
+  
+  // Клик по дню
+  const handleDayClick = (date) => {
+    setSelectedDate(date);
+    setSelectedTime(null); // Обязательно сбрасываем время при смене дня!
+  };
 
-function App() {
-    const today = new Date();
+  // Клик по времени
+  const handleTimeClick = (time) => {
+    setSelectedTime(time);
+  };
 
-    const [selectedDate, setSelectedDate] = useState(today);
-    const [selectedTime, setSelectedTime] = useState(null);
-    const [currentMonth, setCurrentMonth] = useState(
-        new Date(today.getFullYear(), today.getMonth(), 1)
-    );
+  // Листание месяцев
+  const prevMonth = () => {
+    setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1));
+  };
+  const nextMonth = () => {
+    setViewDate(new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1));
+  };
 
-    const year = currentMonth.getFullYear();
-    const month = currentMonth.getMonth();
+  // 3. Генерация сетки календаря для текущего отображаемого месяца
+  const daysInMonth = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
+  let firstDayIndex = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1).getDay();
+  firstDayIndex = firstDayIndex === 0 ? 6 : firstDayIndex - 1; // Пн = 0
 
-    const firstDay = new Date(year, month, 1);
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
+  // Создаем массив ячеек (пустые + дни)
+  const calendarCells = [];
+  for (let i = 0; i < firstDayIndex; i++) calendarCells.push(null);
+  for (let i = 1; i <= daysInMonth; i++) {
+    calendarCells.push(new Date(viewDate.getFullYear(), viewDate.getMonth(), i));
+  }
 
-    const startOffset = (firstDay.getDay() + 6) % 7;
-    const totalDays = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+  // Форматирование даты для нижней панели
+  const formatSelectedDate = () => {
+    if (!selectedDate) return 'Дата не выбрана';
+    const day = selectedDate.getDate();
+    const month = MONTHS[selectedDate.getMonth()].toLowerCase();
+    return selectedTime ? `${day} ${month}, ${selectedTime}` : `${day} ${month} (время не выбрано)`;
+  };
 
-    const calendarDays = Array.from(
-        { length: totalDays },
-        (_, index) => {
-            const day = index - startOffset + 1;
-            return new Date(year, month, day);
-        }
-    );
+  return (
+    <div className="app-container">
+      <header className="header">
+        <div className="logo">
+          <strong className="logo-title">BARBER SHOP</strong>
+          <span className="logo-subtitle">МУЖСКОЙ СТИЛЬ И УХОД</span>
+        </div>
+        <nav className="nav">
+          <a href="#" className="nav-link">ГЛАВНАЯ</a>
+          <a href="#" className="nav-link">МАСТЕРА</a>
+          <a href="#" className="nav-link">УСЛУГИ</a>
+          <a href="#" className="nav-link active">ЗАПИСЬ</a>
+          <a href="#" className="nav-link">ОТЗЫВЫ</a>
+        </nav>
+      </header>
 
-    const monthName = currentMonth.toLocaleDateString("ru-RU", {
-        month: "long",
-        year: "numeric"
-    });
+      <main className="main-content">
+        <section className="steps-indicator">
+          <div className="step completed"><span className="step-circle"></span><span className="step-text">Услуга</span></div>
+          <div className="step active"><span className="step-circle"></span><span className="step-text">Дата и время</span></div>
+          <div className="step"><span className="step-circle"></span><span className="step-text">Подтверждение</span></div>
+        </section>
 
-    const changeMonth = (direction) => {
-        setCurrentMonth(
-            new Date(year, month + direction, 1)
-        );
-    };
+        <div className="booking-container">
+          
+          {/* КАЛЕНДАРЬ */}
+          <section className="calendar-section">
+            <h2 className="section-title">ВЫБЕРИТЕ ДАТУ
+И ВРЕМЯ ЗАПИСИ</h2>
+            
+            <div className="month-selector">
+              <button onClick={prevMonth} className="nav-btn" type="button">&lt;</button><span className="current-month">{MONTHS[viewDate.getMonth()]} {viewDate.getFullYear()}</span>
+              <button onClick={nextMonth} className="nav-btn" type="button">&gt;</button>
+            </div>
 
-    const selectDate = (date) => {
-        setSelectedDate(date);
-        setSelectedTime(null);
-    };
+            <div className="calendar-grid">
+              {/* Дни недели */}
+              {WEEKDAYS.map(day => (
+                <div key={day} className="weekday">{day}</div>
+              ))}
 
-    const isPastDate = (date) => {
-        return dateKey(date) < dateKey(today);
-    };
+              {/* Дни месяца через .map() */}
+              {calendarCells.map((date, index) => {
+                if (!date) return <div key={`empty-${index}`} className="day-cell empty"></div>;
 
-    const selectedDateText = selectedDate.toLocaleDateString(
-        "ru-RU",
-        {
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        }
-    );
+                const isPast = date < today;
+                const isSelected = selectedDate && date.toDateString() === selectedDate.toDateString();
 
-    const handleNext = () => {
-        if (!selectedDate || !selectedTime) return;
+                return (
+                  <div 
+                    key={date.toISOString()} 
+                    className={`day-cell ${isPast ? 'disabled' : ''} ${isSelected ? 'selected' : ''}`}
+                    onClick={() => !isPast && handleDayClick(date)}
+                  >
+                    {date.getDate()}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
 
-        alert(
-            `Вы выбрали дату: ${selectedDateText}\nВремя: ${selectedTime}`
-        );
-    };
+          {/* ВРЕМЯ */}
+          <section className="time-section">
+            <h3 className="subsection-title">ДОСТУПНОЕ ВРЕМЯ</h3>
+            
+            <div className="time-slots">
+              {/* Слоты времени через .map() */}
+              {timeSlotsData.map(slot => {
+                const isUnavailable = !slot.available;
+                const isSelected = selectedTime === slot.time;
 
-    return (
-        <div className="app">
+                return (
+                  <button
+                    key={slot.time} // Уникальный ключ
+                    className={`time-btn ${isUnavailable ? 'unavailable' : ''} ${isSelected ? 'selected' : ''}`}
+                    onClick={() => !isUnavailable && handleTimeClick(slot.time)}
+                    disabled={isUnavailable}
+                    type="button"
+                  >
+                    {slot.time}
+                  </button>
+                );
+              })}
+            </div>
 
-            <header className="header">
-                <div className="logo">Booking</div>
-
-                <nav className="nav">
-                    <a href="#calendar">Главная</a>
-                    <a href="#calendar">Запись</a>
-                    <a href="#footer">Контакты</a>
-                </nav>
-
-                <button className="login-btn">
-                    Войти
-                </button>
-            </header>
-
-            <main className="main-content">
-
-                <div className="steps">
-                    <div className="step active">
-                        1. Дата и время
-                    </div>
-                    <div className="step">
-                        2. Подтверждение
-                    </div>
-                    <div className="step">
-                        3. Готово
-                    </div>
-                </div>
-
-                <div className="booking-container" id="calendar">
-
-                    <section className="calendar-section">
-
-                        <h2 className="section-title">
-                            Выберите дату
-                        </h2>
-
-                        <div className="calendar-header">
-
-                            <button
-                                className="month-btn"
-                                onClick={() => changeMonth(-1)}
-                                aria-label="Предыдущий месяц"
-                            >
-                                ‹
-                            </button>
-
-                            <div className="month-title">
-                                {monthName}
-                            </div>
-
-                            <button
-                                className="month-btn"
-                                onClick={() => changeMonth(1)}
-                                aria-label="Следующий месяц">
-                                ›
-                            </button>
-
-                        </div>
-
-                        <div className="calendar-grid">
-
-                            {weekdays.map((day) => (
-                                <div
-                                    className="weekday"
-                                    key={day}
-                                >
-                                    {day}
-                                </div>
-                            ))}
-
-                            {calendarDays.map((date, index) => {
-                                const otherMonth =
-                                    date.getMonth() !== month;
-
-                                const disabled =
-                                    otherMonth || isPastDate(date);
-
-                                const selected =
-                                    dateKey(date) === dateKey(selectedDate);
-
-                                return (
-                                    <button
-                                        key={index}
-                                        className={[
-                                            "day-cell",
-                                            otherMonth ? "other-month" : "",
-                                            disabled && !otherMonth ? "disabled" : "",
-                                            selected ? "selected" : ""
-                                        ].filter(Boolean).join(" ")}
-                                        disabled={disabled}
-                                        onClick={() => selectDate(date)}
-                                    >
-                                        {date.getDate()}
-                                    </button>
-                                );
-                            })}
-
-                        </div>
-                    </section>
-
-                    <section className="slots-section">
-
-                        <h2 className="section-title">
-                            Выберите время
-                        </h2>
-
-                        <p className="selection-info">
-                            {selectedDateText}
-                        </p>
-
-                        <div className="slots-list">
-
-                            {timeSlots.map((time) => {
-                                const busy = busySlots.includes(time);
-
-                                return (
-                                    <button
-                                        key={time}
-                                        disabled={busy}
-                                        className={[
-                                            "slot-btn",
-                                            busy ? "busy" : "",
-                                            selectedTime === time ? "selected" : ""
-                                        ].filter(Boolean).join(" ")}
-                                        onClick={() => setSelectedTime(time)}
-                                    >
-                                        {time}
-                                    </button>
-                                );
-                            })}
-
-                        </div>
-                    </section>
-
-                </div>
-            </main>
-
-            <footer className="footer" id="footer">
-
-                <div className="selection-info">
-                    {selectedTime
-                        ? `Выбрано: ${selectedDateText}, ${selectedTime}`
-                        : "Выберите дату и свободное время"}
-                </div>
-
-                <button
-                    className="next-btn"
-                    disabled={!selectedTime}
-                    onClick={handleNext}
-                >
-                    Далее
-                </button>
-
-            </footer>
+            {/* НИЖНЯЯ ПАНЕЛЬ */}
+            <aside className="summary-panel">
+              <div className="summary-info">
+                <span className="summary-label">Вы выбрали:</span>
+                <span className="summary-value">{formatSelectedDate()}</span>
+              </div>
+              <button 
+                className="submit-btn" 
+                type="button" 
+                disabled={!selectedTime}
+              >
+                ДАЛЕЕ
+              </button>
+            </aside>
+          </section>
 
         </div>
-    );
-}
+      </main>
 
-export default App;
+      <footer className="footer">
+        <div className="footer-logo">
+          <strong>BARBER SHOP</strong>
+
+          <span>Стиль.Качество</span>
+        </div>
+        <div className="footer-contacts">
+          <p>+7 (900) 123-45-67</p>
+          <p>Ул.Центральная, 10</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
